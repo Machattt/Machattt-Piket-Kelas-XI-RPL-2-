@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Piket Kelas</title>
+</head>
+<body>
+  <div id="todo-container">
+    <h1>༊*·˚Piket Kelas XI RPL 2*ೃ༄</h1>
+    
+    <h2>Siswa yang piket</h2>
+    <div id="input-area">
+      <input type="text" id="todo-input" placeholder="Tambah nama siswa yang piket...">
+      <button id="add-btn">Tambah</button>
+    </div>
+    <ul id="todo-list"></ul>
+    
+    <h2>Siswa yang tidak piket</h2>
+    <div id="input-area-2">
+      <input type="text" id="todo-input-2" placeholder="Tambah nama siswa yang tidak piket...">
+      <button id="add-btn-tidak-piket">Tambah</button>
+    </div>
+    <ul id="todo-list-2"></ul>
+  </div>
+  
+  <script>
+    const text = document.getElementById('todo-input');
+    const button = document.getElementById('add-btn');
+    const list = document.getElementById('todo-list');
+    
+    const textTidakPiket = document.getElementById('todo-input-2');
+    const buttonTidakPiket = document.getElementById('add-btn-tidak-piket');
+    const listTidakPiket = document.getElementById('todo-list-2');
+    
+    let editingItem = null; // Menyimpan item yang sedang diedit
+    let editingList = null; // Menyimpan list yang sedang diedit
+
+    // Fungsi untuk membuat item
+    function createTodoItem(textValue, targetList) {
+        const li = document.createElement("li");
+        li.className = "todo-item";
+        
+        // elemen span untuk teks
+        const span = document.createElement("span");
+        span.textContent = textValue;
+        span.style.flex = "1";
+        span.style.marginRight = "10px";
+        
+        // container untuk tombol
+        const buttonContainer = document.createElement("div");
+        buttonContainer.style.display = "flex";
+        buttonContainer.style.gap = "5px";
+        
+        // tombol edit
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.style.backgroundColor = "#f0ad4e";
+        editButton.style.color = "white";
+        editButton.style.border = "none";
+        editButton.style.padding = "5px 10px";
+        editButton.style.borderRadius = "3px";
+        editButton.style.cursor = "pointer";
+        editButton.style.fontSize = "12px";
+
+        
+        // tombol hapus
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Hapus";
+        deleteButton.style.backgroundColor = "#d9534f";
+        deleteButton.style.color = "white";
+        deleteButton.style.border = "none";
+        deleteButton.style.padding = "5px 10px";
+        deleteButton.style.borderRadius = "3px";
+        deleteButton.style.cursor = "pointer";
+        deleteButton.style.fontSize = "12px";
+        
+        // Fungsi hapus
+        deleteButton.addEventListener("click", function() {
+            // Reset edit jika item yang dihapus sedang diedit
+            if (editingItem === li) {
+                resetEditingState();
+            }
+            li.remove();
+        });
+        
+        // Fungsi edit
+        editButton.addEventListener("click", function() {
+            // Reset edit sebelumnya
+            resetEditingState();
+            
+            // Set edit baru
+            editingItem = li;
+            editingList = targetList;
+            
+            if (targetList === list) {
+                text.value = span.textContent;
+                button.textContent = "Update";
+            } else {
+                textTidakPiket.value = span.textContent;
+                buttonTidakPiket.textContent = "Update";
+            }
+        });
+        
+        // Tambahan elemen li
+        li.style.display = "flex";
+        li.style.alignItems = "center";
+        li.style.justifyContent = "space-between";
+        li.style.padding = "10px";
+        li.style.marginBottom = "5px";
+        li.style.backgroundColor = "#f8f9fa";
+        li.style.borderRadius = "5px";
+        li.style.border = "1px solid #dee2e6";
+        
+        buttonContainer.appendChild(editButton);
+        buttonContainer.appendChild(deleteButton);
+        
+        li.appendChild(span);
+        li.appendChild(buttonContainer);
+        
+        // kirim
+        targetList.appendChild(li);
+    }
+    
+    // Fungsi untuk reset editing state
+    function resetEditingState() {
+        editingItem = null;
+        editingList = null;
+        button.textContent = "Tambah";
+        buttonTidakPiket.textContent = "Tambah";
+    }
+
+    // Eventlistener untuk siswa piket
+    button.addEventListener("click", function () {
+        const teksv = text.value.trim();
+        if (teksv !== "") {
+            if (button.textContent === "Update" && editingItem && editingList === list) {
+                // Update existing item
+                const span = editingItem.querySelector("span");
+                span.textContent = teksv;
+                resetEditingState();
+            } else {
+                // Add new item
+                createTodoItem(teksv, list);
+            }
+            text.value = "";
+        } else {
+            alert("Masukkan nama siswa yang piket!");
+        }
+    });
+    
+    // Eventlistener untuk siswa yang tidak piket
+    buttonTidakPiket.addEventListener("click", function () {
+        const teksv = textTidakPiket.value.trim();
+        if (teksv !== "") {
+            if (buttonTidakPiket.textContent === "Update" && editingItem && editingList === listTidakPiket) {
+                // Update existing item
+                const span = editingItem.querySelector("span");
+                span.textContent = teksv;
+                resetEditingState();
+            } else {
+                // Add new item
+                createTodoItem(teksv, listTidakPiket);
+            }
+            textTidakPiket.value = "";
+        } else {
+            alert("Masukkan nama siswa yang tidak piket!");
+        }
+    });
+  </script>
+
+</body>
+</html>
